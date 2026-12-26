@@ -1,55 +1,55 @@
-# Le phare
+# Lighthouse Scene
 
-Projet de synthèse d'image, M2 IV, USTHB 2026/2027. Scène 3D animée en C++ / OpenGL 3.3.
+Computer graphics project, M2 IV, USTHB 2026/2027. An animated 3D scene in C++ / OpenGL 3.3.
 
-![Le bateau contourne le récif](docs/apercu.jpg)
+![The boat steering around the reef](docs/apercu.jpg)
 
-## L'interaction
+## The interaction
 
-Par une nuit de tempête, un bateau fait route droit sur un récif.
+On a stormy night, a boat is heading straight for a reef.
 
-- **Le faisceau du phare éclaire le bateau** : il voit le danger, sa lanterne passe du rouge au vert et il contourne le récif.
-- **Le phare est éteint ou pointé ailleurs** : le bateau heurte les rochers et coule. Si le faisceau l'éclaire trop tard, il ne peut plus éviter le choc.
+- **The lighthouse beam hits the boat**: it sees the danger, its lantern turns from red to green, and it steers around the reef.
+- **The lighthouse is off or pointing elsewhere**: the boat hits the rocks and sinks. If the beam reaches it too late, it can no longer avoid the crash.
 
-## Compiler et lancer (Windows 64 bits)
+## Build and run (Windows 64-bit)
 
-GLFW, GLAD et GLM sont inclus dans le dépôt.
+GLFW, GLAD and GLM are included in the repository.
 
-- **MinGW-w64** : installer CMake et MinGW-w64, puis lancer `run.bat`.
-- **Visual Studio** : ouvrir le dossier (prise en charge de CMake), ou générer une solution avec `cmake -S . -B build`.
+- **MinGW-w64**: install CMake and MinGW-w64, then run `run.bat`.
+- **Visual Studio**: open the folder (CMake support), or generate a solution with `cmake -S . -B build`.
 
-Le programme doit être lancé depuis la racine du projet, pour trouver `shaders/`.
+Run the program from the project root so that it can find `shaders/`.
 
-## Commandes
+## Controls
 
-| Touche | Action |
+| Key | Action |
 |---|---|
-| L | Allumer / éteindre le phare |
-| Espace | Arrêter / relancer la rotation du faisceau |
-| ← → | Orienter le faisceau |
-| R | Remettre le bateau au départ |
-| C | Caméra libre / caméra qui suit le bateau |
-| P | Pluie et éclairs |
-| Z Q S D (AZERTY) / W A S D (QWERTY) | Déplacer la caméra |
-| Souris | Orienter la caméra |
-| Échap | Quitter |
+| L | Turn the lighthouse on / off |
+| Space | Stop / resume the beam rotation |
+| ← → | Aim the beam |
+| R | Send the boat back to the start |
+| C | Free camera / camera following the boat |
+| P | Rain and lightning |
+| W A S D (QWERTY) / Z Q S D (AZERTY) | Move the camera |
+| Mouse | Look around |
+| Esc | Quit |
 
 ## Techniques
 
-| Thème | Dans le projet | Fichiers |
+| Topic | In this project | Files |
 |---|---|---|
-| Modélisation | Surfaces de révolution (tour), coque par sections, rochers déformés | `src/mesh.cpp`, `src/scene.cpp` |
-| Transformations | Matrices Model / View / Projection, repère du bateau posé sur les vagues | `src/boat.cpp`, `src/main.cpp` |
-| Animation | Vagues de Gerstner, trajectoire en courbes de Bézier à vitesse constante, naufrage | `src/waves.cpp`, `src/boat.cpp` |
-| Interaction | Test angle + distance entre le faisceau et le bateau, collision avec le récif | `src/boat.cpp` |
-| Éclairage | Phong avec lune, projecteur du phare et lanterne | `shaders/object.frag` |
-| Ombres | Shadow map vue depuis la lampe, bords adoucis (PCF) | `shaders/common.glsl` |
-| Eau | Reflet du ciel (Fresnel), écume, sillage | `shaders/water.*` |
-| Atmosphère | Ciel procédural, brouillard, faisceau visible, pluie, éclairs, gerbes d'eau | `shaders/sky.frag`, `beam.frag`, `rain.*`, `splash.*` |
-| Post-traitement | HDR, halo lumineux (bloom), tone mapping, anti-aliasing | `shaders/blur.frag`, `final.frag` |
+| Modeling | Surfaces of revolution (tower), hull built from cross-sections, deformed rocks | `src/mesh.cpp`, `src/scene.cpp` |
+| Transformations | Model / View / Projection matrices, boat frame resting on the waves | `src/boat.cpp`, `src/main.cpp` |
+| Animation | Gerstner waves, constant-speed Bézier path, sinking | `src/waves.cpp`, `src/boat.cpp` |
+| Interaction | Angle + distance test between beam and boat, collision with the reef | `src/boat.cpp` |
+| Lighting | Phong with moon, lighthouse spotlight and boat lantern | `shaders/object.frag` |
+| Shadows | Shadow map rendered from the lamp, soft edges (PCF) | `shaders/common.glsl` |
+| Water | Sky reflection (Fresnel), foam, wake | `shaders/water.*` |
+| Atmosphere | Procedural sky, fog, visible beam, rain, lightning, splashes | `shaders/sky.frag`, `beam.frag`, `rain.*`, `splash.*` |
+| Post-processing | HDR, bloom, tone mapping, anti-aliasing | `shaders/blur.frag`, `final.frag` |
 
-Les textures (roche, planches, eau, nuages) sont procédurales : elles sont calculées dans les shaders.
+Textures (rock, planks, water, clouds) are procedural: they are computed in the shaders.
 
-## Captures
+## Screenshots
 
-`build\scene.exe --capture prefixe 8 21` enregistre l'image aux instants 8 s et 21 s (format PPM). Options : `--sans-lampe`, `--suivre`.
+`build\scene.exe --capture prefix 8 21` saves the frames at 8 s and 21 s (PPM format). Options: `--sans-lampe` (lighthouse off), `--suivre` (follow the boat).
