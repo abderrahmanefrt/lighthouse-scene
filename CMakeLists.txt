@@ -10,7 +10,10 @@ endif()
 add_executable(scene
   src/main.cpp
   src/shader.cpp
-  src/objload.cpp
+  src/boat.cpp
+  src/mesh.cpp
+  src/scene.cpp
+  src/waves.cpp
   src/glad.c)
 
 target_include_directories(scene PRIVATE

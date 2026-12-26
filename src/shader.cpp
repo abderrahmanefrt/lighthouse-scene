@@ -36,7 +36,18 @@ static bool readFileToString(const char* path, string& outCode)
 
     string line = "";
     while (getline(stream, line))
-        outCode += "\n" + line;
+    {
+        // #include "fichier" : insere un fichier du dossier shaders/ (GLSL ne le permet pas)
+        size_t first = line.find('"'), last = line.rfind('"');
+        if (line.compare(0, 8, "#include") == 0 && first < last)
+        {
+            string name = "shaders/" + line.substr(first + 1, last - first - 1);
+            if (!readFileToString(name.c_str(), outCode))
+                return false;
+        }
+        else
+            outCode += "\n" + line;
+    }
 
     stream.close();
     return true;
@@ -105,6 +116,12 @@ GLuint LoadShaders(const char * vertex_file_path, const char * fragment_file_pat
         std::vector<char> ProgramErrorMessage(InfoLogLength+1);
         glGetProgramInfoLog(ProgramID, InfoLogLength, NULL, &ProgramErrorMessage[0]);
         printf("%s\n", &ProgramErrorMessage[0]);
+    }
+
+    if (Result == GL_FALSE)
+    {
+        glDeleteProgram(ProgramID);
+        return 0;
     }
 
     glDetachShader(ProgramID, VertexShaderID);
